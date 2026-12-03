@@ -15,3 +15,7 @@ server/uploads/.tmp/
 *.log
 server/logs/
 server/backups/
+
+# Playwright / local test output
+test-results/
+playwright-report/
