@@ -108,6 +108,7 @@ cd server
 npm run gen:thumbs                 # 批量生成封面缩略图
 bash scripts/backup-db.sh          # 手动备份
 bash scripts/monitor.sh            # 健康检查（失败写日志并退出 1）
+export TEST_ADMIN_PASSWORD=<本地管理员密码>   # 测试脚本不再内置管理员密码
 npm run test:social                # 第二阶段社交回归 19 条
 npm run test:v022                  # v0.21/v0.22 体验与治理专项 10 条
 npm run test:v023                  # v0.23 生态专项 8 条

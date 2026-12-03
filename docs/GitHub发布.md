@@ -1,5 +1,13 @@
 # GitHub 公开发布
 
+## 当前发布状态
+
+- 公开站点：<https://zzz12138-let.github.io/yuanyin-music/>
+- 后端健康检查：<https://api-production-7ca29d14.up.railway.app/api/health>
+- Railway 项目：`yuanyin-music`，服务 `api` + `MySQL`，API 域名 `api-production-7ca29d14.up.railway.app`
+- 公开站已关闭注册、发布和收藏/歌单写入，仅保留浏览、试听、答题体验。
+- 已用 Playwright 完成公网登录验收：`demo / 123456` 可登录，首页 10 首公开作品加载，控制台无错误。
+
 ## 仓库与前端
 
 - 公开仓库：<https://github.com/zzz12138-let/yuanyin-music>

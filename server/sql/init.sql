@@ -21,7 +21,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- 1 管理员 + 5 普通用户
 INSERT INTO `user`
 (`user_id`, `username`, `password`, `phone`, `nickname`, `avatar`, `bio`, `status`, `is_admin`, `nickname_modify_time`, `created_at`) VALUES
-(1, 'admin',   '$2a$10$p1wsg5Jju36qReGrhe5CJ.4LnfFnWKKIVwGL7vS3l1O0s1MXlaGw.', '13800000000', '站长',     '/uploads/avatar/default.png', '源起音乐管理员，负责日常内容维护与举报处理。', 0, 1, NULL, DATE_SUB(NOW(), INTERVAL 120 DAY)),
+(1, 'admin',   '$2a$10$Unsq8BIcDdXoYkZIBWFHCOeKS8TsV8jwGl4FGMsJ6knV.VvOlAHLu', '13800000000', '站长',     '/uploads/avatar/default.png', '源起音乐管理员，负责日常内容维护与举报处理。', 0, 1, NULL, DATE_SUB(NOW(), INTERVAL 120 DAY)),
 (2, 'shanye',  '$2a$10$6.h5ZO6OyCZZjItORyYU5enJhNpQXyG1qweJgOQ3BuqOIJDIg/TrO', '13800000001', '山野拾音', '/uploads/avatar/default.png', '在城市的缝隙里收集声音，写一些不着急的歌。', 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 90 DAY)),
 (3, 'musheng', '$2a$10$6.h5ZO6OyCZZjItORyYU5enJhNpQXyG1qweJgOQ3BuqOIJDIg/TrO', '13800000002', '沐声',     '/uploads/avatar/default.png', '卧室音乐人，吉他手，偶尔唱两句。', 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 80 DAY)),
 (4, 'bantang', '$2a$10$6.h5ZO6OyCZZjItORyYU5enJhNpQXyG1qweJgOQ3BuqOIJDIg/TrO', '13800000003', '半糖去冰', '/uploads/avatar/default.png', '写歌像调饮料，糖少一点，冰多一点。', 0, 0, NULL, DATE_SUB(NOW(), INTERVAL 60 DAY)),
