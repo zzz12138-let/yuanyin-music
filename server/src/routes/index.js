@@ -77,6 +77,11 @@ router.get('/site/status', async (_req, res) => {
       version: VERSION,
       features: features.all(),
       ai: await aiService.status(),
+      settings: {
+        publishEnabled: settings.publish_enabled === '1',
+        registerEnabled: settings.register_enabled === '1',
+        interactionEnabled: settings.interaction_enabled === '1',
+      },
     },
   });
 });

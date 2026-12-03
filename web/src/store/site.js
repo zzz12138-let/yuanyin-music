@@ -8,6 +8,7 @@ export const useSiteStore = defineStore('site', () => {
   const notice = ref('');
   const features = ref({ VERSION_HISTORY: true, GUESTBOOK: true, COLLECT_NOTE: true, TOOLBOX: true, CHALLENGE: true, TAG_AGGREGATE: true, JOURNAL: true, CREATOR_QUIZ: true, CHALLENGE_QUIZ: true, RELAY: true, AI_ASSISTANT: true, GUESS_NAME: true, GUESS_CATEGORY: true });
   const ai = ref({ enabled: false, configured: false, dailyLimit: 10, remaining: 0 });
+  const settings = ref({ publishEnabled: true, registerEnabled: true, interactionEnabled: true });
   const checked = ref(false);
 
   async function check() {
@@ -17,6 +18,7 @@ export const useSiteStore = defineStore('site', () => {
       notice.value = data.notice || '';
       if (data.features) features.value = { ...features.value, ...data.features };
       if (data.ai) ai.value = { ...ai.value, ...data.ai };
+      if (data.settings) settings.value = { ...settings.value, ...data.settings };
     } catch {
       /* 状态获取失败不阻塞页面 */
     } finally {
@@ -29,5 +31,5 @@ export const useSiteStore = defineStore('site', () => {
     if (text) notice.value = text;
   }
 
-  return { maintenance, notice, features, ai, checked, check, show };
+  return { maintenance, notice, features, ai, settings, checked, check, show };
 });

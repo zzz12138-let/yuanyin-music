@@ -20,7 +20,7 @@
         <router-link to="/quiz" class="nav-link quiz-nav" :class="{ active: route.path === '/quiz' }">玩法</router-link>
         <router-link v-if="site.features.TOOLBOX" to="/toolbox" class="nav-link" :class="{ active: route.path === '/toolbox' }">工具</router-link>
         <router-link v-if="site.features.RELAY" to="/relays" class="nav-link" :class="{ active: route.path.startsWith('/relays') }">共创接力</router-link>
-        <router-link to="/publish" class="nav-link" :class="{ active: route.path === '/publish' }">发布</router-link>
+        <router-link v-if="site.settings.publishEnabled" to="/publish" class="nav-link" :class="{ active: route.path === '/publish' }">发布</router-link>
         <el-dropdown trigger="hover" @command="onMineCommand">
           <span class="nav-link mine-link" :class="{ active: isMine }">
             我的
@@ -52,7 +52,7 @@
             <el-icon><Bell /></el-icon>
           </el-badge>
         </router-link>
-        <router-link to="/publish" class="quick-publish">
+        <router-link v-if="site.settings.publishEnabled" to="/publish" class="quick-publish">
           <el-icon><Plus /></el-icon>
           <span>发布作品</span>
         </router-link>
@@ -91,7 +91,7 @@
         <el-menu-item v-if="site.features.CHALLENGE" index="/challenges">主题挑战</el-menu-item>
         <el-menu-item v-if="site.features.RELAY" index="/relays">共创接力</el-menu-item>
         <el-menu-item index="/rules">社区规则</el-menu-item>
-        <el-menu-item index="/publish">发布作品</el-menu-item>
+        <el-menu-item v-if="site.settings.publishEnabled" index="/publish">发布作品</el-menu-item>
         <el-menu-item index="/my/demos">我的作品</el-menu-item>
         <el-menu-item index="/my/collects">我的收藏</el-menu-item>
         <el-menu-item index="/my/playlists">我的歌单</el-menu-item>

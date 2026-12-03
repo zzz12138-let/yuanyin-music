@@ -45,7 +45,7 @@
     </el-form>
 
     <div class="auth-links">
-      <router-link to="/register">还没有账号？立即注册</router-link>
+      <router-link v-if="site.settings.registerEnabled" to="/register">还没有账号？立即注册</router-link>
       <router-link to="/forgot-password">忘记密码</router-link>
       <router-link to="/appeal">账号被处罚？提交申诉</router-link>
     </div>
@@ -64,11 +64,13 @@ import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import AuthShell from '@/components/AuthShell.vue';
 import { useAuthStore } from '@/store/auth';
+import { useSiteStore } from '@/store/site';
 import { sendSms } from '@/api/auth';
 
 const router = useRouter();
 const route = useRoute();
 const auth = useAuthStore();
+const site = useSiteStore();
 
 const tab = ref('sms');
 const formRef = ref(null);
