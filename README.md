@@ -10,6 +10,17 @@
 
 > GitHub Pages 仅托管前端；后端与 MySQL 部署在 Railway。完整部署方式见 [GitHub 公开发布](docs/GitHub发布.md)。
 
+## 课程项目文件
+
+- [PROJECT_SCOPE.md](PROJECT_SCOPE.md)：项目目的、用户、核心功能、Non-goals、约束、技术选择与成功标准。
+- [PLAN.md](PLAN.md)：P1–P6 阶段计划、验收标准、AI 自测、人工验收与退出条件。
+- [DISCUSS.md](DISCUSS.md)：开发前的产品问答与需求口径。
+- [RESEARCH.md](RESEARCH.md)：同类产品、组件 License、维护状态与选型结论。
+- [DEV_LOG.md](DEV_LOG.md)：各阶段完成事项、问题与下一步。
+- [DECISIONS.md](DECISIONS.md)：重要产品/技术决策与取舍。
+- [ERROR_LOG.md](ERROR_LOG.md)：有学习价值的错误五问记录。
+- [.opencode/skills/yuanyin-release-check/SKILL.md](.opencode/skills/yuanyin-release-check/SKILL.md)：发布前检查 Skill。
+
 面向原创音乐人的小众兴趣创作社区。v0.1 跑通「注册登录 → 发布作品 → 试听播放 → 内容收纳 → 创作者主页」核心闭环；v0.11 完成安全、性能、体验与运维加固；v0.12 补齐维护模式与举报闭环；v0.13 完成安全底线、规则边界与运维兜底加固；v0.20 进入第二阶段，落地评论、关注、私信、通知、兴趣社群、联合创作与分级治理；v0.21 打磨 @ 提及、通知分类、作品卡片与社群/主页体验；v0.22 完成举报申诉闭环、敏感词拦截记录、批量治理、备份校验、发布限流与边界规则；v0.23 补齐评论/社群/私信体验，新增个人合集、创作者标签、招募多成品、敏感词管理与治理看板；v0.23.1 补全评论 @/字数/Emoji、全局播放互斥与合集连播、10 秒幂等、合集回收站与私密分享、标签冷却、批量治理、数据导出、隐私说明、无障碍与运维看板；v0.24 新增听歌识创作者、人工精选、个人动态流、运营趋势/CSV、社群签到与玩法/任务健康检查；v0.25 新增版本记录、公开留言板、合集备注、创作工具箱、主题挑战、标签聚合、创作手记与功能开关；v0.27 新增答题玩法、Demo 共创接力、大模型进阶助手与运行时功能开关。
 
 ## 技术栈
@@ -20,7 +31,7 @@
 | 后端 | Node.js + Express + JWT + mysql2 + multer + node-schedule + music-metadata + sharp |
 | 数据库 | MySQL 8.0 |
 | 文件存储 | 服务器本地目录（签名 URL 访问，不直接暴露静态目录） |
-| 运维 | pm2 + Nginx + 每日数据库备份 |
+| 运维 | 本地 pm2 + Nginx；公网 GitHub Pages + Railway；每日数据库备份 |
 
 ## 目录结构
 
