@@ -1,5 +1,5 @@
 <template>
-  <AuthShell title="欢迎回来" subtitle="登录后即可发布、试听与收藏作品">
+  <AuthShell title="欢迎回来" subtitle="登录后即可试听、探索并参与创作社区">
     <el-tabs v-model="tab" class="login-tabs">
       <el-tab-pane label="验证码登录" name="sms" />
       <el-tab-pane label="密码登录" name="password" />
