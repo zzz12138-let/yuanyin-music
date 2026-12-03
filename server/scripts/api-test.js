@@ -4,7 +4,7 @@
  *
  * 用法：
  *   BASE_URL=http://127.0.0.1:3000/api node scripts/api-test.js
- *   BASE_URL=http://127.0.0.1:3000/api TEST_ADMIN_PASSWORD=Admin2026abc node scripts/api-test.js
+ *   BASE_URL=http://127.0.0.1:3000/api TEST_ADMIN_PASSWORD=你的本地管理员密码 node scripts/api-test.js
  *
  * 说明：
  * - 只对本地/测试环境使用，会创建并清理测试数据（随机账号，不影响已有用户）。
