@@ -1,0 +1,12 @@
+const express = require('express');
+const controller = require('../controllers/challengeController');
+const quizController = require('../controllers/challengeQuizController');
+const { requireFeature } = require('../utils/features');
+const router = express.Router();
+router.get('/', requireFeature('CHALLENGE'), controller.list);
+router.get('/:id/quiz', requireFeature('CHALLENGE_QUIZ'), quizController.list);
+router.post('/:id/quiz/answer', requireFeature('CHALLENGE_QUIZ'), quizController.answer);
+router.get('/:id/quiz/me', requireFeature('CHALLENGE_QUIZ'), quizController.me);
+router.get('/:id', requireFeature('CHALLENGE'), controller.detail);
+router.post('/:id/entries', requireFeature('CHALLENGE'), controller.submit);
+module.exports = router;

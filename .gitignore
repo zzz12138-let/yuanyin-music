@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.*.example
+.DS_Store
+server/uploads/audio/*
+server/uploads/cover/*
+server/uploads/avatar/*
+server/uploads/.tmp/
+!server/uploads/audio/.gitkeep
+!server/uploads/cover/.gitkeep
+!server/uploads/avatar/.gitkeep
+*.log
+server/logs/
+server/backups/

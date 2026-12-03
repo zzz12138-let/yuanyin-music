@@ -1,0 +1,10 @@
+const express = require('express');
+const controller = require('../controllers/guestbookController');
+const { requireFeature } = require('../utils/features');
+const router = express.Router();
+router.get('/users/:id/guestbook', requireFeature('GUESTBOOK'), controller.list);
+router.post('/users/:id/guestbook', requireFeature('GUESTBOOK'), controller.create);
+router.delete('/guestbook/:gid', requireFeature('GUESTBOOK'), controller.remove);
+router.put('/users/:id/guestbook/pin', requireFeature('GUESTBOOK'), controller.pin);
+router.put('/users/:id/guestbook/switch', requireFeature('GUESTBOOK'), controller.toggleSwitch);
+module.exports = router;

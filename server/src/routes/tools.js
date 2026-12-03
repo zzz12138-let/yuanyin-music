@@ -1,0 +1,11 @@
+const express = require('express');
+const controller = require('../controllers/toolController');
+const { uploadAudio, cleanupUploadTemp } = require('../middlewares/upload');
+const { requireFeature } = require('../utils/features');
+const router = express.Router();
+router.get('/quota', requireFeature('TOOLBOX'), controller.quota);
+router.post('/tags', requireFeature('TOOLBOX'), uploadAudio, cleanupUploadTemp, controller.tags);
+router.post('/bpm', requireFeature('TOOLBOX'), uploadAudio, cleanupUploadTemp, controller.bpm);
+router.post('/lyrics', requireFeature('TOOLBOX'), controller.lyrics);
+router.post('/feedback', requireFeature('TOOLBOX'), controller.feedback);
+module.exports = router;

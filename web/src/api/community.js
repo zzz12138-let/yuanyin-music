@@ -1,0 +1,32 @@
+import request from './request';
+
+export const getCommunities = (params) => request.get('/communities', { params });
+export const getMyCommunities = () => request.get('/communities/my');
+export const getCommunity = (id) => request.get(`/communities/${id}`);
+export const createCommunity = (data) => request.post('/communities', data);
+export const updateCommunity = (id, data) => request.put(`/communities/${id}`, data);
+export const joinCommunity = (id, password) => request.post(`/communities/${id}/join`, { password });
+export const applyCommunity = (id, reason) => request.post(`/communities/${id}/apply`, { reason });
+export const getCommunityApplies = (id) => request.get(`/communities/${id}/applies`);
+export const handleCommunityApply = (id, applyId, status) =>
+  request.put(`/communities/${id}/applies/${applyId}`, { status });
+export const getCommunityCheckin = (id) => request.get(`/communities/${id}/checkin`);
+export const checkinCommunity = (id) => request.post(`/communities/${id}/checkin`);
+export const getCommunityPosts = (id, params) => request.get(`/communities/${id}/posts`, { params });
+export const createCommunityPost = (id, data) => request.post(`/communities/${id}/posts`, data);
+export const getCommunityPost = (postId) => request.get(`/communities/posts/${postId}`);
+export const updateCommunityPost = (postId, data) => request.put(`/communities/posts/${postId}`, data);
+export const deleteCommunityPost = (postId) => request.delete(`/communities/posts/${postId}`);
+export const pinCommunityPost = (postId, pinned) => request.put(`/communities/posts/${postId}/pin`, { pinned });
+export const featureCommunityPost = (postId, featured) => request.put(`/communities/posts/${postId}/feature`, { featured });
+export const likeCommunityPost = (postId) => request.post(`/communities/posts/${postId}/like`);
+export const unlikeCommunityPost = (postId) => request.delete(`/communities/posts/${postId}/like`);
+export const getCommunityMembers = (id) => request.get(`/communities/${id}/members`);
+export const removeCommunityMember = (id, userId) => request.delete(`/communities/${id}/members/${userId}`);
+export const getCommunityBlacklist = (id) => request.get(`/communities/${id}/blacklist`);
+export const addCommunityBlacklist = (id, userId) => request.post(`/communities/${id}/blacklist/${userId}`);
+export const removeCommunityBlacklist = (id, userId) => request.delete(`/communities/${id}/blacklist/${userId}`);
+export const exitCommunity = (id) => request.post(`/communities/${id}/exit`);
+export const dissolveCommunity = (id) => request.delete(`/communities/${id}`);
+export const cancelDissolve = (id) => request.post(`/communities/${id}/dissolve/cancel`);
+export const transferCommunity = (id, userId) => request.post(`/communities/${id}/transfer`, { userId });

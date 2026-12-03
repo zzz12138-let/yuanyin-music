@@ -1,0 +1,46 @@
+{
+  "name": "yuanyin-music-server",
+  "version": "0.27.0",
+  "private": true,
+  "description": "源起音乐 v0.1 后端服务（Express + MySQL + JWT）",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "cleanup": "node scripts/cleanup.js",
+    "hash": "node scripts/hash.js",
+    "backup": "bash scripts/backup-db.sh",
+    "restore": "bash scripts/restore-db.sh",
+    "thumbs": "node scripts/gen-thumbs.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop yuanyin-music",
+    "pm2:restart": "pm2 restart yuanyin-music --update-env",
+    "pm2:logs": "pm2 logs yuanyin-music",
+    "test:api": "node scripts/api-test.js",
+    "test:play": "node scripts/play-anti-spam-test.js",
+    "test:social": "node scripts/social-test.js",
+    "test:v022": "node scripts/v022-test.js",
+    "test:v023": "node scripts/v023-test.js",
+    "test:v0231": "node scripts/v0231-test.js",
+    "test:v024": "node scripts/v024-test.js",
+    "test:v025": "node scripts/v025-test.js",
+    "test:v027": "node scripts/v027-test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.23",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-async-errors": "^3.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "music-metadata": "^7.14.0",
+    "mysql2": "^3.11.0",
+    "node-schedule": "^2.1.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

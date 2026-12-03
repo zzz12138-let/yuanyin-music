@@ -1,0 +1,10 @@
+const express = require('express');
+const controller = require('../controllers/relayController');
+const { requireFeature } = require('../utils/features');
+const { uploadAudio, cleanupUploadTemp } = require('../middlewares/upload');
+const router = express.Router();
+router.get('/', requireFeature('RELAY'), controller.list);
+router.get('/:id', requireFeature('RELAY'), controller.detail);
+router.post('/:id/join', requireFeature('RELAY'), controller.join);
+router.post('/:id/segments', requireFeature('RELAY'), uploadAudio, cleanupUploadTemp, controller.submit);
+module.exports = router;
