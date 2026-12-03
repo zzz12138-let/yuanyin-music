@@ -10,8 +10,8 @@
 
 1. 仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 2. Settings → Secrets and variables → Actions → Variables 新增：
-   - `VITE_API_BASE_URL`：后端公开地址 + `/api`，例如 `https://api.example.com/api`
-   - `VITE_FILE_BASE`：后端公开地址，例如 `https://api.example.com`
+   - `VITE_API_BASE_URL`：后端公开地址 + `/api`，例如 `https://api-production-7ca29d14.up.railway.app/api`
+   - `VITE_FILE_BASE`：后端公开地址，例如 `https://api-production-7ca29d14.up.railway.app`
    - `VITE_BASE_PATH`：可选，默认 `/<仓库名>/`；绑定自定义域名后改为 `/`
 3. 重新运行 `Deploy frontend to GitHub Pages`。
 
@@ -37,7 +37,7 @@ JWT_SECRET=<openssl rand -hex 32>
 JWT_EXPIRES_IN=7d
 UPLOAD_ROOT=/data/uploads
 BACKUP_DIR=/data/backups
-FILE_BASE_URL=https://<后端公开域名>
+FILE_BASE_URL=https://api-production-7ca29d14.up.railway.app
 CORS_ORIGIN=https://zzz12138-let.github.io
 DEFAULT_SMS_CODE=
 ```
