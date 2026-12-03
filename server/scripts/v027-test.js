@@ -85,7 +85,7 @@ async function setFeature(name, enabled) {
 
 (async () => {
   await clean();
-  adminToken = await login('admin', 'Admin2026abc');
+  adminToken = await login('admin', (process.env.TEST_ADMIN_PASSWORD || ''));
   shanyeToken = await login('shanye');
   demoToken = await login('demo');
   mushengToken = await login('musheng');

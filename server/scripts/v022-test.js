@@ -74,7 +74,7 @@ async function login(username, password = '123456') {
   await db.execute("DELETE FROM notification WHERE content LIKE '%已提醒作者%'");
   const demo = await login('demo');
   const shanye = await login('shanye');
-  const admin = await login('admin', 'Admin2026abc');
+  const admin = await login('admin', (process.env.TEST_ADMIN_PASSWORD || ''));
   let commentId = null;
   let postId = null;
   let communityId = null;

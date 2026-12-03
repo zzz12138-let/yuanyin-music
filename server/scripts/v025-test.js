@@ -59,7 +59,7 @@ async function clean() {
   await clean();
   demoToken = await login('demo');
   shanyeToken = await login('shanye');
-  adminToken = await login('admin', 'Admin2026abc');
+  adminToken = await login('admin', (process.env.TEST_ADMIN_PASSWORD || ''));
   let versionId; let guestbookId; let challengeId;
 
   try {

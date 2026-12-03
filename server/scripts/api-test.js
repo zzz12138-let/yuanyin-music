@@ -18,7 +18,7 @@ const BASE = (process.env.BASE_URL || 'http://127.0.0.1:3000/api').replace(/\/+$
 const ORIGIN = BASE.replace(/\/api$/, '');
 const AUDIO_FILE = process.env.TEST_AUDIO || path.join(__dirname, '..', 'uploads', 'audio', 'demo-1.wav');
 const ADMIN_USERNAME = process.env.TEST_ADMIN_USERNAME || 'admin';
-const ADMIN_PASSWORD = process.env.TEST_ADMIN_PASSWORD || 'Admin2026abc';
+const ADMIN_PASSWORD = process.env.TEST_ADMIN_PASSWORD || '';
 
 const stamp = String(Date.now()).slice(-8);
 const ACCOUNT = {

@@ -55,7 +55,7 @@ async function login(username, password) {
 (async () => {
   const demo = await login('demo', '123456');
   const shanye = await login('shanye', '123456');
-  const admin = await login('admin', 'Admin2026abc');
+  const admin = await login('admin', (process.env.TEST_ADMIN_PASSWORD || ''));
 
   let communityId = null;
   let recruitId = null;

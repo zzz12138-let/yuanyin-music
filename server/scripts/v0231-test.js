@@ -100,7 +100,7 @@ async function postClean() {
   await preClean();
   const demo = await login('demo');
   const shanye = await login('shanye');
-  const admin = await login('admin', 'Admin2026abc');
+  const admin = await login('admin', (process.env.TEST_ADMIN_PASSWORD || ''));
   cleanup.ownerToken = demo;
   cleanup.creatorToken = shanye;
   const demoUserId = (await api('/user/me', { token: demo })).body.data.userId;

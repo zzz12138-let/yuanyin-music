@@ -62,7 +62,7 @@ async function login(username, password = '123456') {
   await db.execute("DELETE FROM work_collection WHERE title LIKE 'v023 回归合集%'");
   const demo = await login('demo');
   const shanye = await login('shanye');
-  const admin = await login('admin', 'Admin2026abc');
+  const admin = await login('admin', (process.env.TEST_ADMIN_PASSWORD || ''));
   const creator = shanye;
   const other = demo;
 
