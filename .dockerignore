@@ -1,0 +1,15 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.DS_Store
+server/.env
+server/.env.*
+server/logs
+server/backups
+server/uploads/audio/*
+server/uploads/cover/*
+server/uploads/avatar/*
+!server/uploads/audio/.gitkeep
+!server/uploads/cover/.gitkeep
+!server/uploads/avatar/.gitkeep

@@ -99,6 +99,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { createShare, listMine, removeDemo, updateDemo, updateDemoStatus } from '@/api/demo';
 import { usePlayerStore } from '@/store/player';
 import { fileUrl } from '@/utils/media';
+import { appUrl } from '@/utils/appUrl';
 import { formatCount, formatDate, formatDuration, formatSize } from '@/utils/format';
 import { SHARE_EXPIRE_OPTIONS } from '@/utils/constants';
 
@@ -162,7 +163,7 @@ async function generateShare() {
   creatingShare.value = true;
   try {
     const data = await createShare(shareDemo.value.demoId, expireDays.value);
-    shareLink.value = `${window.location.origin}/share/${data.shareKey}`;
+    shareLink.value = appUrl(`/share/${data.shareKey}`);
     ElMessage.success('分享链接已生成');
   } catch {
     /* 已提示 */

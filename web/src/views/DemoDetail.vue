@@ -235,6 +235,7 @@ import VersionSection from '@/components/VersionSection.vue';
 import JournalSection from '@/components/JournalSection.vue';
 import FollowButton from '@/components/FollowButton.vue';
 import { fileUrl } from '@/utils/media';
+import { appUrl } from '@/utils/appUrl';
 import { formatCount, formatDateTime, formatDuration, formatSize } from '@/utils/format';
 
 const route = useRoute();
@@ -278,9 +279,9 @@ async function blockAuthor() {
 const isCurrentPlaying = computed(
   () => player.isPlaying && player.current?.demoId === demo.value?.demoId
 );
-const pageLink = computed(() => (demo.value ? `${window.location.origin}/demo/${demo.value.demoId}` : ''));
+const pageLink = computed(() => (demo.value ? appUrl(`/demo/${demo.value.demoId}`) : ''));
 const privateLink = computed(() =>
-  demo.value?.share?.key ? `${window.location.origin}/share/${demo.value.share.key}` : ''
+  demo.value?.share?.key ? appUrl(`/share/${demo.value.share.key}`) : ''
 );
 
 async function load() {

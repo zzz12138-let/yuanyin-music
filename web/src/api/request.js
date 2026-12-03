@@ -7,9 +7,11 @@
  */
 import axios from 'axios';
 import { ElMessage } from 'element-plus';
+import { appPath } from '@/utils/appUrl';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
 const service = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE,
   timeout: 30000,
 });
 
@@ -49,7 +51,9 @@ service.interceptors.response.use(
 
     if (status === 401) {
       localStorage.removeItem('yy_token');
-      const path = window.location.pathname;
+      const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+      const rawPath = window.location.pathname;
+      const path = basePath && rawPath.startsWith(basePath) ? rawPath.slice(basePath.length) || '/' : rawPath;
       const onAuthPage = ['/login', '/register', '/forgot-password'].some((p) => path.startsWith(p));
       if (onAuthPage) {
         // 登录页内的 401 是账号密码错误，只提示，不刷新页面
@@ -59,7 +63,7 @@ service.interceptors.response.use(
         ElMessage.error(message);
         const current = path + window.location.search;
         window.setTimeout(() => {
-          window.location.href = `/login?redirect=${encodeURIComponent(current)}`;
+          window.location.href = `${appPath('/login')}?redirect=${encodeURIComponent(current)}`;
         }, 300);
       }
     } else {

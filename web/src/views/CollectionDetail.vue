@@ -121,6 +121,7 @@ import {
 import { getDemo, listMine } from '@/api/demo';
 import { usePlayerStore } from '@/store/player';
 import { fileUrl } from '@/utils/media';
+import { appUrl } from '@/utils/appUrl';
 import { formatDateTime } from '@/utils/format';
 import ImageUploader from '@/components/ImageUploader.vue';
 
@@ -142,7 +143,7 @@ const shareInfo = ref(null);
 const shareLoading = ref(false);
 
 const availableItems = computed(() => items.value.filter((item) => item.available && item.audioUrl));
-const shareUrl = computed(() => (shareInfo.value?.sharePath ? `${window.location.origin}${shareInfo.value.sharePath}` : ''));
+const shareUrl = computed(() => (shareInfo.value?.sharePath ? appUrl(shareInfo.value.sharePath) : ''));
 
 const filteredDemos = computed(() => {
   const used = new Set(items.value.map((item) => item.demoId));
