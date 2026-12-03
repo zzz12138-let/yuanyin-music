@@ -11,7 +11,7 @@
           <span>源起音乐</span>
         </div>
         <h1>把你的 Demo，<br />唱给同频的人听。</h1>
-        <p class="visual-sub">面向原创音乐人的小众创作社区 · v0.20</p>
+        <p class="visual-sub">面向原创音乐人的小众创作社区 · v0.27</p>
 
         <ul class="visual-points">
           <li><span>01</span> 先发后审，作品即时公开</li>
